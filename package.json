@@ -1,0 +1,12 @@
+{
+  "name": "handoff",
+  "private": true,
+  "type": "module",
+  "description": "Move Chrome tabs between a Mac and a Windows PC over Tailscale.",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.59.1"
+  }
+}

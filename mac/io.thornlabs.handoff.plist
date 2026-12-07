@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The Mac's handoff receiver (mac/receive.mjs, installed to Application Support
+  by install.sh, which fills in the __PLACEHOLDERS__). KeepAlive restarts it if it dies, including the case
+  where it starts before Tailscale is up and cannot bind the tailnet address yet.
+  AbandonProcessGroup keeps a Chrome it cold-started alive if this job restarts.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>io.thornlabs.handoff</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__NODE__</string>
+		<string>__DEST__/receive.mjs</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>AbandonProcessGroup</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>__HOME__/Library/Logs/handoff-receiver.log</string>
+	<key>StandardOutPath</key>
+	<string>__HOME__/Library/Logs/handoff-receiver.log</string>
+</dict>
+</plist>

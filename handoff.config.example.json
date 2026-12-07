@@ -1,0 +1,9 @@
+{
+  "node": "/opt/homebrew/opt/node@24/bin/node",
+  "mac": { "tailnetIp": "100.64.0.1", "port": 47681 },
+  "pc": {
+    "ssh": "you@100.64.0.2",
+    "chrome": "/mnt/c/Program Files/Google/Chrome/Application/chrome.exe",
+    "extensionDir": "/mnt/c/Users/you/AppData/Local/Handoff/extension"
+  }
+}

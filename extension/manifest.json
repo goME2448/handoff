@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "Handoff",
+  "version": "1.0",
+  "description": "Moves Chrome tabs between a Mac and a Windows PC over Tailscale, keeping scroll position and video time.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7Tm2stbC9kUocCoq5hmogchMyF+JWAC9VUCK5iFpLbxOZQkSNCzKDlEnMjp4Q9evY/4N8TMXzpq3b5KKYtX8cdwjUVX+v/QB+gusbmnEGx3dfJjGWW0qLgGntatuJj1qqVpHO1cf4J7/13oajepYa8dT0F+bD+yD+o0JmE1Qbpz8o4MPNQHOaoJ6DF+Uayq2A4ujN2PdF6wjwmafqU6ZogO62li+Qg+dR850aS1A+057DgDEue4YRYGt8IHSK0UDhhKtNofExsU7JdgtcjO5F4D6UtmwSRQYhRUBYAed711nvd76nqeqVqak0IFf9DoQYG6EwI4f/7A/zm2mK4lKSwIDAQAB",
+  "permissions": [
+    "tabs",
+    "nativeMessaging",
+    "contextMenus",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Move this tab to the other computer",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "commands": {
+    "send-tab": {
+      "suggested_key": {
+        "default": "Alt+Shift+P",
+        "mac": "MacCtrl+Shift+P"
+      },
+      "description": "Move this tab (or every selected tab) to the other computer"
+    },
+    "send-window": {
+      "suggested_key": {
+        "default": "Alt+Shift+O",
+        "mac": "MacCtrl+Shift+O"
+      },
+      "description": "Move this whole window to the other computer"
+    }
+  },
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "restore.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

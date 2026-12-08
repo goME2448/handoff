@@ -19,23 +19,10 @@ The same two actions sit on the toolbar button and in the right-click menu, labe
 
 ## How it works
 
-```mermaid
-flowchart LR
-  subgraph Mac
-    MC[Chrome + extension]
-    H[send-to-pc.mjs<br/>native messaging host]
-    R[receive.mjs<br/>listens on the tailnet only]
-  end
-  subgraph PC
-    W[WSL sshd]
-    PCC[Chrome + extension]
-  end
-  MC -->|native messaging| H
-  H -->|SSH over Tailscale| W
-  W -->|chrome.exe| PCC
-  PCC -->|HTTP POST + token, over Tailscale| R
-  R -->|Chrome binary| MC
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/how-it-works-dark.svg">
+  <img src="docs/how-it-works-light.svg" alt="Diagram: how it works">
+</picture>
 
 Both machines load the same extension. The two directions are built differently because the machines are.
 
